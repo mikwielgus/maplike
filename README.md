@@ -34,23 +34,6 @@ the crate name, `maplike`.
 The traits are implemented for many containers from `std` and third-party
 crates. See the [Traits](#traits) section for a list of all available traits.
 
-This library is maintained and champaigned (aka.
-[dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food)) as
-a dependency by its authors, who use it for container-generic code in the
-following crates:
-- [`undoredo`](https://github.com/mikwielgus/undoredo), a versatile crate for
-implementing Undo/Redo and non-linear history tree using sparse deltas (diffs),
-snapshots, or commands on arbitrary data structures;
-- [`multi_bimap`](https://github.com/mikwielgus/multi_bimap), a crate
-implementing many-to-many bidirectional map using two antiparallel internal
-containers chosen by the user;
-- [`rstared`](https://github.com/mikwielgus/rstared), a simple Rust decorator to
-add a passively listening R-tree (`rstar::RTree`) to many standard library and
-third-party collection types;
-- [`dcel`](https://github.com/mikwielgus/dcel), a crate that implements the
-half-edge data structure (aka. doubly connected edge list, DCEL) generically
-over its underlying containers.
-
 This crate is compatible with `no_std` and
 [`serde`](https://crates.io/crates/serde) and contains no `unsafe` code. MSRV
 is 1.92.
@@ -407,6 +390,25 @@ or [`CheckedInsert`](https://docs.rs/maplike/latest/maplike/ops/trait.CheckedIns
 for `Slab`, `SlotMap`, or `DenseSlotMap`, unlike other traits (and therefore
 they are also not
 [`Maplike`](https://docs.rs/maplike/latest/maplike/abc/trait.Maplike.html)).
+
+### Projects based on `maplike`
+
+This library is maintained and champaigned (aka.
+[dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food)) as
+a dependency by its authors, who use it for container-generic code in the
+following crates:
+- [`undoredo`](https://github.com/mikwielgus/undoredo), a versatile crate for
+implementing Undo/Redo and non-linear history tree using sparse deltas (diffs),
+snapshots, or commands on arbitrary data structures;
+- [`multi_bimap`](https://github.com/mikwielgus/multi_bimap), a crate
+implementing many-to-many bidirectional map using two antiparallel internal
+containers chosen by the user;
+- [`rstared`](https://github.com/mikwielgus/rstared), a simple Rust decorator to
+add a passively listening R-tree (`rstar::RTree`) to many standard library and
+third-party collection types;
+- [`dcel`](https://github.com/mikwielgus/dcel), a crate that implements the
+half-edge data structure (aka. doubly connected edge list, DCEL) generically
+over its underlying containers.
 
 ## Feature flags
 
