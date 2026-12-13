@@ -872,6 +872,13 @@ mod one_tests {
 
         check_with_one::<i32, i32, One<i32>>(40, 40);
         check_assign(One::new(1), One::new(2));
+
+        let one = One::new(88);
+        assert_eq!(AsRef::<i32>::as_ref(&one), &88);
+
+        let mut one = One::new(1);
+        *AsMut::<i32>::as_mut(&mut one) = 9;
+        assert_eq!(AsRef::<i32>::as_ref(&one), &9);
     }
 }
 

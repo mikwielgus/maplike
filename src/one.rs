@@ -24,6 +24,20 @@ impl<V> One<V> {
     }
 }
 
+impl<V> AsRef<V> for One<V> {
+    #[inline(always)]
+    fn as_ref(&self) -> &V {
+        &self.value
+    }
+}
+
+impl<V> AsMut<V> for One<V> {
+    #[inline(always)]
+    fn as_mut(&mut self) -> &mut V {
+        &mut self.value
+    }
+}
+
 impl<V> Container for One<V> {
     type Value = V;
 }
