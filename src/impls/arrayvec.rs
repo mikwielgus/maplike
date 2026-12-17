@@ -64,6 +64,8 @@ impl<T, const CAP: usize> Modify<usize> for ArrayVec<T, CAP> {
 }
 
 impl<T, const CAP: usize> CheckedPush<usize> for ArrayVec<T, CAP> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: T) -> Option<usize> {
         let index = self.len();

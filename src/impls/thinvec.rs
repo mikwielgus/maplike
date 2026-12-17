@@ -86,6 +86,8 @@ impl<V> Modify<usize> for ThinVec<V> {
 }
 
 impl<V> Push<usize> for ThinVec<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> usize {
         ThinVec::push(self, value);
@@ -95,6 +97,8 @@ impl<V> Push<usize> for ThinVec<V> {
 }
 
 impl<V> CheckedPush<usize> for ThinVec<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<usize> {
         Some(Push::push(self, value))

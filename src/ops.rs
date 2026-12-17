@@ -663,9 +663,12 @@ where
 /// assert_eq!(Get::get(&deque, &1), Some(&2.0));
 /// ```
 pub trait Push<K>: Keyed {
+    /// Return type of [`push`](Push::push).
+    type Output;
+
     /// Insert a value into the collection without specifying a key, returning
     /// the key that was automatically generated.
-    fn push(&mut self, value: Self::Value) -> K;
+    fn push(&mut self, value: Self::Value) -> Self::Output;
 }
 
 /// Insert a value into the collection without specifying a key, returning
@@ -690,9 +693,12 @@ pub trait Push<K>: Keyed {
 /// assert_eq!(Get::get(&deque, &1), Some(&2.0));
 /// ```
 pub trait CheckedPush<K>: Keyed {
+    /// Inner return type of [`checked_push`](CheckedPush::checked_push).
+    type Output;
+
     /// Insert a value into the collection without specifying a key, returning
     /// the key that was automatically generated. Never panics.
-    fn checked_push(&mut self, value: Self::Value) -> Option<K>;
+    fn checked_push(&mut self, value: Self::Value) -> Option<Self::Output>;
 }
 
 /// Remove the last element of the collection, returning it.

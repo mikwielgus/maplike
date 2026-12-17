@@ -286,7 +286,7 @@ where
 fn check_assign_no_partial_eq<K, V, C>(mut initial: C, mut replacement: C)
 where
     V: FromUsize + PartialEq + Debug,
-    C: Assign + Push<K> + Get<K> + Len + Keyed<Key = K, Value = V>,
+    C: Assign + Push<K, Output = K> + Get<K> + Len + Keyed<Key = K, Value = V>,
 {
     // Yeah, some containers don't implement `PartialEq`. For these we test
     // `Assign` using this testing function, not `check_assign()`.
@@ -303,7 +303,7 @@ where
     K: Clone + PartialEq + Debug,
     V: FromUsize + Clone + PartialEq + Debug,
     C: Keyed<Key = K, Value = V>
-        + Push<K>
+        + Push<K, Output = K>
         + ContainsKey<K>
         + Get<K>
         + Remove<K, Output = Option<V>>
@@ -400,7 +400,13 @@ fn check_push_put<K, V, C>(mut c: C)
 where
     K: Clone,
     V: FromUsize + Clone + Ord + PartialEq + Debug,
-    C: Keyed<Key = K, Value = V> + Push<K> + Get<K> + Set<K> + Modify<K> + Put<V> + IntoIter<K>,
+    C: Keyed<Key = K, Value = V>
+        + Push<K, Output = K>
+        + Get<K>
+        + Set<K>
+        + Modify<K>
+        + Put<V>
+        + IntoIter<K>,
 {
     let k0 = c.push(V::from_usize(10));
     let k1 = c.push(V::from_usize(20));
@@ -461,7 +467,7 @@ where
     K: Clone,
     V: FromUsize + Clone + PartialEq + Debug,
     C: Keyed<Key = K, Value = V>
-        + Push<K>
+        + Push<K, Output = K>
         + Get<K>
         + Insert<K>
         + Remove<K, Output = Option<V>>
@@ -482,7 +488,7 @@ where
 fn check_vec<V, C>(mut c: C)
 where
     V: FromUsize + Clone + PartialEq + Debug,
-    C: Keyed<Key = usize, Value = V> + CheckedPush<usize> + Pop + Len + Clear,
+    C: Keyed<Key = usize, Value = V> + CheckedPush<usize, Output = usize> + Pop + Len + Clear,
 {
     c.checked_push(V::from_usize(10));
     c.checked_push(V::from_usize(20));
@@ -497,7 +503,7 @@ fn check_checked_push_veclike<K, V, C>(c: C)
 where
     K: Clone + PartialEq + Debug,
     V: FromUsize + Clone + PartialEq + Debug,
-    C: Keyed<Key = K, Value = V> + CheckedPush<K> + Get<K> + Len,
+    C: Keyed<Key = K, Value = V> + CheckedPush<K, Output = K> + Get<K> + Len,
 {
     check_checked_push_veclike_checked_push_only(c);
 }
@@ -506,7 +512,7 @@ fn check_checked_push_veclike_checked_push_only<K, V, C>(mut c: C)
 where
     K: Clone + PartialEq + Debug,
     V: FromUsize + Clone + PartialEq + Debug,
-    C: Keyed<Key = K, Value = V> + CheckedPush<K> + Get<K> + Len,
+    C: Keyed<Key = K, Value = V> + CheckedPush<K, Output = K> + Get<K> + Len,
 {
     assert_eq!(Len::len(&c), 0);
 
@@ -540,7 +546,7 @@ where
 fn check_checked_push_heapless_cap<T, C, const CAP: usize>(mut c: C)
 where
     T: FromUsize + Clone + PartialEq + Debug,
-    C: Keyed<Key = usize, Value = T> + CheckedPush<usize> + Len,
+    C: Keyed<Key = usize, Value = T> + CheckedPush<usize, Output = usize> + Len,
 {
     for i in 0..CAP {
         assert_eq!(c.checked_push(T::from_usize(i)), Some(i));
@@ -659,7 +665,7 @@ fn check_swap_remove<V, C>(mut c: C)
 where
     V: FromUsize + Clone + PartialEq + Debug,
     C: Keyed<Key = usize, Value = V>
-        + Push<usize>
+        + Push<usize, Output = usize>
         + Get<usize>
         + SwapRemove<usize, Output = V>
         + Len,
@@ -675,7 +681,7 @@ fn check_swap_remove_checked_push<V, C>(mut c: C)
 where
     V: FromUsize + Clone + PartialEq + Debug,
     C: Keyed<Key = usize, Value = V>
-        + CheckedPush<usize>
+        + CheckedPush<usize, Output = usize>
         + Get<usize>
         + SwapRemove<usize, Output = V>
         + Len,
@@ -713,7 +719,7 @@ fn check_shift_remove<V, C>(mut c: C)
 where
     V: FromUsize + Clone + PartialEq + Debug,
     C: Keyed<Key = usize, Value = V>
-        + CheckedPush<usize>
+        + CheckedPush<usize, Output = usize>
         + Get<usize>
         + ShiftRemove<usize, Output = V>
         + Len,
@@ -731,7 +737,7 @@ fn check_shift_remove_checked_push<V, C>(mut c: C)
 where
     V: FromUsize + Clone + PartialEq + Debug,
     C: Keyed<Key = usize, Value = V>
-        + CheckedPush<usize>
+        + CheckedPush<usize, Output = usize>
         + Get<usize>
         + ShiftRemove<usize, Output = V>
         + Len,

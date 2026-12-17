@@ -175,6 +175,8 @@ macro_rules! impl_traits_for_geo_veclike {
         }
 
         impl<T: CoordNum> Push<usize> for $wrapper<T> {
+            type Output = usize;
+
             #[inline(always)]
             fn push(&mut self, value: $value) -> usize {
                 alloc_::vec::Vec::push(&mut self.0, value);
@@ -184,6 +186,8 @@ macro_rules! impl_traits_for_geo_veclike {
         }
 
         impl<T: CoordNum> CheckedPush<usize> for $wrapper<T> {
+            type Output = usize;
+
             #[inline(always)]
             fn checked_push(&mut self, value: $value) -> Option<usize> {
                 Some(Push::push(self, value))

@@ -68,6 +68,8 @@ impl<T, const N: usize> Modify<usize> for Deque<T, N> {
 }
 
 impl<T, const N: usize> CheckedPush<usize> for Deque<T, N> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: T) -> Option<usize> {
         let index = Deque::len(self);

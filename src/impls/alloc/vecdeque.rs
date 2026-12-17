@@ -86,6 +86,8 @@ impl<V> Modify<usize> for VecDeque<V> {
 }
 
 impl<V> Push<usize> for VecDeque<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> usize {
         VecDeque::push_back(self, value);
@@ -95,6 +97,8 @@ impl<V> Push<usize> for VecDeque<V> {
 }
 
 impl<V> CheckedPush<usize> for VecDeque<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<usize> {
         Some(Push::push(self, value))

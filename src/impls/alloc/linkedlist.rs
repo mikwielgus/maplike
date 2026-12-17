@@ -61,6 +61,8 @@ impl<V> Modify<usize> for LinkedList<V> {
 }
 
 impl<V> Push<usize> for LinkedList<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> usize {
         LinkedList::push_back(self, value);
@@ -70,6 +72,8 @@ impl<V> Push<usize> for LinkedList<V> {
 }
 
 impl<V> CheckedPush<usize> for LinkedList<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<usize> {
         Some(Push::push(self, value))

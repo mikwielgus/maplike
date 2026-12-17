@@ -82,6 +82,8 @@ impl<A: Array> Modify<usize> for ArrayVec<A> {
 }
 
 impl<A: Array> Push<usize> for ArrayVec<A> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: A::Item) -> usize {
         ArrayVec::push(self, value);
@@ -91,6 +93,8 @@ impl<A: Array> Push<usize> for ArrayVec<A> {
 }
 
 impl<A: Array> CheckedPush<usize> for ArrayVec<A> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: A::Item) -> Option<usize> {
         let index = self.len();
@@ -270,6 +274,8 @@ impl<A: Array> Modify<usize> for TinyVec<A> {
 }
 
 impl<A: Array> Push<usize> for TinyVec<A> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: A::Item) -> usize {
         TinyVec::push(self, value);
@@ -279,6 +285,8 @@ impl<A: Array> Push<usize> for TinyVec<A> {
 }
 
 impl<A: Array> CheckedPush<usize> for TinyVec<A> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: A::Item) -> Option<usize> {
         Some(Push::push(self, value))

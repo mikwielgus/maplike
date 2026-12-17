@@ -86,6 +86,8 @@ impl<K: Key, V> Remove<K> for SlotMap<K, V> {
 }
 
 impl<K: Key, V> Push<K> for SlotMap<K, V> {
+    type Output = K;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> K {
         SlotMap::insert(self, value)
@@ -93,6 +95,8 @@ impl<K: Key, V> Push<K> for SlotMap<K, V> {
 }
 
 impl<K: Key, V> CheckedPush<K> for SlotMap<K, V> {
+    type Output = K;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<K> {
         Some(Push::push(self, value))
@@ -227,6 +231,8 @@ impl<K: Key, V> Remove<K> for DenseSlotMap<K, V> {
 }
 
 impl<K: Key, V> Push<K> for DenseSlotMap<K, V> {
+    type Output = K;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> K {
         DenseSlotMap::insert(self, value)
@@ -234,6 +240,8 @@ impl<K: Key, V> Push<K> for DenseSlotMap<K, V> {
 }
 
 impl<K: Key, V> CheckedPush<K> for DenseSlotMap<K, V> {
+    type Output = K;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<K> {
         Some(Push::push(self, value))

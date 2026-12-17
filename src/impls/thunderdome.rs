@@ -108,6 +108,8 @@ impl<V> Remove<Index> for Arena<V> {
 }
 
 impl<V> Push<Index> for Arena<V> {
+    type Output = Index;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> Index {
         Arena::insert(self, value)
@@ -115,6 +117,8 @@ impl<V> Push<Index> for Arena<V> {
 }
 
 impl<V> CheckedPush<Index> for Arena<V> {
+    type Output = Index;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<Index> {
         Some(Push::push(self, value))

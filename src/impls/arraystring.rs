@@ -27,6 +27,8 @@ impl<const CAP: usize> WithOne<char> for ArrayString<CAP> {
 }
 
 impl<const CAP: usize> CheckedPush<usize> for ArrayString<CAP> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: char) -> Option<usize> {
         let index = self.chars().count();

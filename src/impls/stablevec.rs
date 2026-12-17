@@ -112,6 +112,8 @@ impl<V, C: stable_vec::core::Core<V>> Remove<usize> for StableVecFacade<V, C> {
 }
 
 impl<V, C: stable_vec::core::Core<V>> Push<usize> for StableVecFacade<V, C> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> usize {
         StableVecFacade::push(self, value)
@@ -119,6 +121,8 @@ impl<V, C: stable_vec::core::Core<V>> Push<usize> for StableVecFacade<V, C> {
 }
 
 impl<V, C: stable_vec::core::Core<V>> CheckedPush<usize> for StableVecFacade<V, C> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<usize> {
         Some(Push::push(self, value))

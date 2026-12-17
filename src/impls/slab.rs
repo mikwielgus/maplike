@@ -77,6 +77,8 @@ impl<V> Remove<usize> for Slab<V> {
 }
 
 impl<V> Push<usize> for Slab<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn push(&mut self, value: V) -> usize {
         Slab::insert(self, value)
@@ -84,6 +86,8 @@ impl<V> Push<usize> for Slab<V> {
 }
 
 impl<V> CheckedPush<usize> for Slab<V> {
+    type Output = usize;
+
     #[inline(always)]
     fn checked_push(&mut self, value: V) -> Option<usize> {
         Some(Push::push(self, value))
