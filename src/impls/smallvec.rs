@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Resize, Set,
-    SetOrExpandTo, ShiftRemove,
+    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set, SetOrExpandTo,
+    ShiftRemove,
 };
 
 impl<A: Array> Container for SmallVec<A> {
@@ -124,9 +124,9 @@ impl<A: Array> ShiftRemove<usize> for SmallVec<A> {
     }
 }
 
-impl<A: Array> PushEvicting<A::Item> for SmallVec<A> {
+impl<A: Array> Put<A::Item> for SmallVec<A> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: A::Item) -> Option<A::Item> {
+    fn put(&mut self, value: A::Item) -> Option<A::Item> {
         SmallVec::push(self, value);
 
         None

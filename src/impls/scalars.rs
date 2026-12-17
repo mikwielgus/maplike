@@ -5,7 +5,7 @@
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{ContainsKey, Get, Len, Modify, PushEvicting, Set, SetOrExpandTo};
+use crate::ops::{ContainsKey, Get, Len, Modify, Put, Set, SetOrExpandTo};
 
 macro_rules! impl_traits_for_scalars {
     ($($t:ty),*) => {
@@ -66,9 +66,9 @@ macro_rules! impl_traits_for_scalars {
                 }
             }
 
-            impl PushEvicting<$t> for $t {
+            impl Put<$t> for $t {
                 #[inline(always)]
-                fn push_evicting(&mut self, value: Self) -> Option<Self> {
+                fn put(&mut self, value: Self) -> Option<Self> {
                     Some(core::mem::replace(self, value))
                 }
             }

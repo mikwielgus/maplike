@@ -7,9 +7,7 @@ use arrayvec::ArrayVec;
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, PushEvicting, Set, ShiftRemove,
-};
+use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Put, Set, ShiftRemove};
 
 impl<T, const CAP: usize> Container for ArrayVec<T, CAP> {
     type Value = T;
@@ -95,9 +93,9 @@ impl<T, const CAP: usize> ShiftRemove<usize> for ArrayVec<T, CAP> {
     }
 }
 
-impl<T, const CAP: usize> PushEvicting<T> for ArrayVec<T, CAP> {
+impl<T, const CAP: usize> Put<T> for ArrayVec<T, CAP> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: T) -> Option<T> {
+    fn put(&mut self, value: T) -> Option<T> {
         ArrayVec::push(self, value);
 
         None

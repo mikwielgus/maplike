@@ -16,8 +16,8 @@ use maplike::entry::{CombinedEntry, Entry, OccupiedEntry, VacantEntry};
 use maplike::iter::IntoIter;
 use maplike::ops::{
     Assign, CheckedInsert, CheckedPush, Clear, ContainsKey, Get, GetByLeft, GetByRight, Insert,
-    Len, Modify, Pop, Push, PushEvicting, Remove, RemoveByLeft, RemoveByRight, Resize, Set,
-    ShiftRemove, SwapRemove,
+    Len, Modify, Pop, Push, Put, Remove, RemoveByLeft, RemoveByRight, Resize, Set, ShiftRemove,
+    SwapRemove,
 };
 
 trait FromUsize {
@@ -405,7 +405,7 @@ where
         + Get<K>
         + Set<K>
         + Modify<K>
-        + PushEvicting<V>
+        + Put<V>
         + IntoIter<K>,
 {
     let k0 = c.push(V::from_usize(10));
@@ -420,7 +420,7 @@ where
     c.modify(&k1, |v| *v = V::from_usize(21));
     assert_eq!(c.get(&k1), Some(&V::from_usize(21)));
 
-    assert_eq!(c.push_evicting(V::from_usize(30)), None);
+    assert_eq!(c.put(V::from_usize(30)), None);
 
     let mut values: Vec<V> = IntoIter::into_iter(c).map(|(_, v)| v).collect();
     values.sort();
@@ -792,7 +792,7 @@ where
         + Get<usize>
         + Set<usize, Output = Option<V>>
         + Modify<usize>
-        + PushEvicting<V>
+        + Put<V>
         + Len
         + IntoIter<usize>
         + WithOne<V>
@@ -809,7 +809,7 @@ where
     v.modify(&0, |x| *x = alt2.clone());
     assert_eq!(v.get(&0), Some(&alt2));
 
-    assert_eq!(v.push_evicting(alt3.clone()), Some(alt2.clone()));
+    assert_eq!(v.put(alt3.clone()), Some(alt2.clone()));
     assert_eq!(v.get(&0), Some(&alt3));
 
     assert_eq!(
@@ -873,7 +873,7 @@ mod one_tests {
         assert_eq!(c.set(0, 20), Some(10));
         assert_eq!(c.get(&0), Some(&20));
 
-        assert_eq!(c.push_evicting(30), Some(20));
+        assert_eq!(c.put(30), Some(20));
         assert_eq!(c.get(&0), Some(&30));
 
         check_with_one::<i32, i32, One<i32>>(40, 40);
@@ -907,7 +907,7 @@ mod box_tests {
         c.modify(&0, |v| *v = 21);
         assert_eq!(c.get(&0), Some(&21));
 
-        assert_eq!(c.push_evicting(30), Some(21));
+        assert_eq!(c.put(30), Some(21));
         assert_eq!(c.get(&0), Some(&30));
 
         check_with_one::<i32, i32, Box<i32>>(40, 40);
@@ -939,7 +939,7 @@ mod rc_tests {
         c.modify(&0, |v| *v = 21);
         assert_eq!(c.get(&0), Some(&21));
 
-        assert_eq!(c.push_evicting(30), Some(21));
+        assert_eq!(c.put(30), Some(21));
         assert_eq!(c.get(&0), Some(&30));
 
         let c = Rc::with_one(40);
@@ -1076,7 +1076,7 @@ mod std_tests {
         c.modify(&0, |v| *v = 21);
         assert_eq!(c.get(&0), Some(&21));
 
-        assert_eq!(c.push_evicting(30), Some(21));
+        assert_eq!(c.put(30), Some(21));
         assert_eq!(c.get(&0), Some(&30));
 
         let c = Arc::with_one(40);
@@ -1302,7 +1302,7 @@ mod option_tests {
         assert_eq!(c.get(&1), None);
         assert_eq!(c.len(), 0);
 
-        assert_eq!(c.push_evicting(i32::from_usize(10)), None);
+        assert_eq!(c.put(i32::from_usize(10)), None);
         assert_eq!(c.get(&0), Some(&i32::from_usize(10)));
         assert_eq!(c.len(), 1);
 
@@ -1312,14 +1312,8 @@ mod option_tests {
         c.modify(&0, |v| *v = i32::from_usize(12));
         assert_eq!(c.get(&0), Some(&i32::from_usize(12)));
 
-        assert_eq!(
-            c.push_evicting(i32::from_usize(13)),
-            Some(i32::from_usize(12))
-        );
-        assert_eq!(
-            c.push_evicting(i32::from_usize(14)),
-            Some(i32::from_usize(13))
-        );
+        assert_eq!(c.put(i32::from_usize(13)), Some(i32::from_usize(12)));
+        assert_eq!(c.put(i32::from_usize(14)), Some(i32::from_usize(13)));
         assert_eq!(c.get(&0), Some(&i32::from_usize(14)));
 
         assert_eq!(c.remove(&1), None);

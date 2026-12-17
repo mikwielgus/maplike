@@ -13,8 +13,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithCapacityAndHasher, WithHasher, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, PushEvicting,
-    Remove, Set, SetOrExpandTo,
+    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put, Remove,
+    Set, SetOrExpandTo,
 };
 
 impl<K: Key, V> Container for SlotMap<K, V> {
@@ -103,9 +103,9 @@ impl<K: Key, V> CheckedPush<K> for SlotMap<K, V> {
     }
 }
 
-impl<K: Key, V> PushEvicting<V> for SlotMap<K, V> {
+impl<K: Key, V> Put<V> for SlotMap<K, V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         SlotMap::insert(self, value);
 
         None
@@ -248,9 +248,9 @@ impl<K: Key, V> CheckedPush<K> for DenseSlotMap<K, V> {
     }
 }
 
-impl<K: Key, V> PushEvicting<V> for DenseSlotMap<K, V> {
+impl<K: Key, V> Put<V> for DenseSlotMap<K, V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         DenseSlotMap::insert(self, value);
 
         None

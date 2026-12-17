@@ -7,9 +7,7 @@ use slab::Slab;
 use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
-use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Push, PushEvicting, Remove, Set,
-};
+use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Push, Put, Remove, Set};
 
 impl<V> Container for Slab<V> {
     type Value = V;
@@ -96,9 +94,9 @@ impl<V> CheckedPush<usize> for Slab<V> {
     }
 }
 
-impl<V> PushEvicting<V> for Slab<V> {
+impl<V> Put<V> for Slab<V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         Slab::insert(self, value);
 
         None

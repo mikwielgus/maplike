@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Resize, Set,
-    SetOrExpandTo, ShiftRemove,
+    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set, SetOrExpandTo,
+    ShiftRemove,
 };
 
 impl<V> Container for VecDeque<V> {
@@ -121,9 +121,9 @@ impl<V> ShiftRemove<usize> for VecDeque<V> {
     }
 }
 
-impl<V> PushEvicting<V> for VecDeque<V> {
+impl<V> Put<V> for VecDeque<V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         VecDeque::push_back(self, value);
 
         None

@@ -6,7 +6,7 @@ use arrayvec::ArrayString;
 
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
-use crate::ops::{CheckedPush, Clear, Len, Pop, PushEvicting};
+use crate::ops::{CheckedPush, Clear, Len, Pop, Put};
 
 impl<const CAP: usize> Container for ArrayString<CAP> {
     type Value = char;
@@ -48,9 +48,9 @@ impl<const CAP: usize> Pop for ArrayString<CAP> {
     }
 }
 
-impl<const CAP: usize> PushEvicting<char> for ArrayString<CAP> {
+impl<const CAP: usize> Put<char> for ArrayString<CAP> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: char) -> Option<char> {
+    fn put(&mut self, value: char) -> Option<char> {
         ArrayString::push(self, value);
 
         None

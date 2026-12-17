@@ -734,40 +734,52 @@ pub trait Pop: Container {
     fn pop(&mut self) -> Option<Self::Value>;
 }
 
-/// Push a new value in the container, possibly evicting an old one.
+/// Put a new value in the container.
 ///
-/// If the insertion has happened to evict (aka. override or displace) an
-/// existing element, this element is returned.
+/// This is basically [`push`](Push::push), but unlike it:
+///
+/// - it also works for sets,
+/// - it does not matter what is the key,
+/// - in some containers, `.put()` may evict elements.
+///
+/// If the insertion has happened to evict (aka. override or displace) an existing element,
+/// this element is returned.
 ///
 /// # Examples
 ///
 /// ```
-/// use maplike::ops::PushEvicting;
+/// use maplike::ops::Put;
 /// use std::collections::HashSet;
 ///
 /// // Works for `Vec`.
 /// let mut vec = Vec::new();
-/// assert_eq!(vec.push_evicting(1.0), None);
-/// assert_eq!(vec.push_evicting(2.0), None);
+/// assert_eq!(vec.put(1.0), None);
+/// assert_eq!(vec.put(2.0), None);
 /// assert_eq!(vec, [1.0, 2.0]);
 ///
 /// // Works for `HashSet`.
 /// let mut set = HashSet::new();
-/// assert_eq!(set.push_evicting(1), None);
-/// assert_eq!(set.push_evicting(2), None);
+/// assert_eq!(set.put(1), None);
+/// assert_eq!(set.put(2), None);
 /// assert_eq!(set.len(), 2);
 ///
 /// // Works for scalars.
 /// let mut count = 1;
-/// assert_eq!(count.push_evicting(42), Some(1));
+/// assert_eq!(count.put(42), Some(1));
 /// assert_eq!(count, 42);
 /// ```
-pub trait PushEvicting<E> {
-    /// Push a new value in the container, possibly evicting an old one.
+pub trait Put<E> {
+    /// Put a new value in the container.
     ///
-    /// If the insertion has happened to evict (aka. override or displace) an
-    /// existing element, this element is returned.
-    fn push_evicting(&mut self, element: E) -> Option<E>;
+    /// This is basically [`push`](Push::push), but unlike it:
+    ///
+    /// - it also works for sets,
+    /// - it does not matter what is the key,
+    /// - in some containers, `.put()` may evict elements.
+    ///
+    /// If the insertion has happened to evict (aka. override or displace) an existing element,
+    /// this element is returned.
+    fn put(&mut self, element: E) -> Option<E>;
 }
 
 /// Remove all elements from the container.

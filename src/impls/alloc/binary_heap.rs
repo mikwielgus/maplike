@@ -7,7 +7,7 @@ use alloc_::collections::BinaryHeap;
 use crate::abc::Container;
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoValues, Values};
-use crate::ops::{CheckedPush, Clear, Len, Pop, Push, PushEvicting};
+use crate::ops::{CheckedPush, Clear, Len, Pop, Push, Put};
 
 impl<T> Container for BinaryHeap<T> {
     type Value = T;
@@ -57,9 +57,9 @@ impl<T: Ord> Pop for BinaryHeap<T> {
     }
 }
 
-impl<T: Ord> PushEvicting<T> for BinaryHeap<T> {
+impl<T: Ord> Put<T> for BinaryHeap<T> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: T) -> Option<T> {
+    fn put(&mut self, value: T) -> Option<T> {
         BinaryHeap::push(self, value);
 
         None

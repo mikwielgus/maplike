@@ -8,7 +8,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, PushEvicting, Remove, Set, SetOrExpandTo,
+    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
 };
 
 impl<K: RTreeObject, Params: RTreeParams> Container for RTree<K, Params> {
@@ -91,9 +91,9 @@ impl<K: RTreeObject + PartialEq, Params: RTreeParams> Remove<K> for RTree<K, Par
     }
 }
 
-impl<K: RTreeObject, Params: RTreeParams> PushEvicting<K> for RTree<K, Params> {
+impl<K: RTreeObject, Params: RTreeParams> Put<K> for RTree<K, Params> {
     #[inline(always)]
-    fn push_evicting(&mut self, key: K) -> Option<K> {
+    fn put(&mut self, key: K) -> Option<K> {
         RTree::insert(self, key);
 
         None

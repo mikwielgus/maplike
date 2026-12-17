@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, PushEvicting,
-    Remove, Set, SetOrExpandTo,
+    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put, Remove,
+    Set, SetOrExpandTo,
 };
 
 impl<V> Container for Arena<V> {
@@ -125,9 +125,9 @@ impl<V> CheckedPush<Index> for Arena<V> {
     }
 }
 
-impl<V> PushEvicting<V> for Arena<V> {
+impl<V> Put<V> for Arena<V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         Arena::insert(self, value);
 
         None

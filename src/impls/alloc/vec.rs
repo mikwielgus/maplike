@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Resize, Set,
-    SetOrExpandTo, ShiftRemove, SwapRemove,
+    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set, SetOrExpandTo,
+    ShiftRemove, SwapRemove,
 };
 
 impl<V> Container for Vec<V> {
@@ -130,9 +130,9 @@ impl<V> ShiftRemove<usize> for Vec<V> {
     }
 }
 
-impl<V> PushEvicting<V> for Vec<V> {
+impl<V> Put<V> for Vec<V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         Vec::push(self, value);
 
         None

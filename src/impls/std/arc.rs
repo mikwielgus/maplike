@@ -7,7 +7,7 @@ use std_::sync::{Arc, Weak};
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{Iter, Values};
-use crate::ops::{Clear, ContainsKey, Get, Len, Modify, PushEvicting, Remove, Set, SetOrExpandTo};
+use crate::ops::{Clear, ContainsKey, Get, Len, Modify, Put, Remove, Set, SetOrExpandTo};
 
 impl<V> Container for Arc<V> {
     type Value = V;
@@ -71,9 +71,9 @@ impl<V> Modify<usize> for Arc<V> {
     }
 }
 
-impl<V> PushEvicting<V> for Arc<V> {
+impl<V> Put<V> for Arc<V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         Some(core::mem::replace(
             Arc::get_mut(self).expect("Arc is not uniquely owned"),
             value,

@@ -10,7 +10,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, PushEvicting, Remove, Set, SetOrExpandTo,
+    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
 };
 
 impl<K> Container for BTreeSet<K> {
@@ -99,9 +99,9 @@ where
     }
 }
 
-impl<V: Ord> PushEvicting<V> for BTreeSet<V> {
+impl<V: Ord> Put<V> for BTreeSet<V> {
     #[inline(always)]
-    fn push_evicting(&mut self, value: V) -> Option<V> {
+    fn put(&mut self, value: V) -> Option<V> {
         BTreeSet::insert(self, value);
 
         None
