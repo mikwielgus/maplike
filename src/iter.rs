@@ -4,10 +4,10 @@
 
 //! Iteration traits for map-like containers.
 
-use crate::abc::Keyed;
+use crate::abc::{Container, Keyed};
 
 /// Borrow the collection and yield values.
-pub trait Values<'a>: Keyed
+pub trait Values<'a>: Container
 where
     Self: 'a,
 {
@@ -19,7 +19,7 @@ where
 }
 
 /// Consume the collection and yield owned values.
-pub trait IntoValues: Keyed {
+pub trait IntoValues: Container {
     /// Iterator that consumes the collection and yields owned values.
     type IntoValues: Iterator<Item = Self::Value>;
 
