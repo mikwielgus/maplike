@@ -734,6 +734,30 @@ pub trait Pop: Container {
     fn pop(&mut self) -> Option<Self::Value>;
 }
 
+/// Remove the maximum element of the collection, returning it.
+///
+/// # Examples
+///
+/// ```
+/// use maplike::ops::{PopMax, Push};
+/// use std::collections::BinaryHeap;
+///
+/// // Works for `BinaryHeap`.
+/// let mut binaryheap = BinaryHeap::new();
+///
+/// BinaryHeap::push(&mut binaryheap, 1);
+/// BinaryHeap::push(&mut binaryheap, 3);
+/// BinaryHeap::push(&mut binaryheap, 2);
+///
+/// assert_eq!(binaryheap.pop_max(), Some(3));
+/// assert_eq!(binaryheap.pop_max(), Some(2));
+/// assert_eq!(binaryheap.pop_max(), Some(1));
+/// ```
+pub trait PopMax: Container {
+    /// Remove the maximum element of the collection, returning it.
+    fn pop_max(&mut self) -> Option<Self::Value>;
+}
+
 /// Put a new value in the container.
 ///
 /// This is basically [`push`](Push::push), but unlike it:

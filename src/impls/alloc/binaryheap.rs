@@ -7,7 +7,7 @@ use alloc_::collections::BinaryHeap;
 use crate::abc::Container;
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoValues, Values};
-use crate::ops::{CheckedPush, Clear, Len, Pop, Push, Put};
+use crate::ops::{CheckedPush, Clear, Len, PopMax, Push, Put};
 
 impl<T> Container for BinaryHeap<T> {
     type Value = T;
@@ -50,9 +50,9 @@ impl<T: Ord> CheckedPush<()> for BinaryHeap<T> {
     }
 }
 
-impl<T: Ord> Pop for BinaryHeap<T> {
+impl<T: Ord> PopMax for BinaryHeap<T> {
     #[inline(always)]
-    fn pop(&mut self) -> Option<T> {
+    fn pop_max(&mut self) -> Option<T> {
         BinaryHeap::pop(self)
     }
 }
