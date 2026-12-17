@@ -13,7 +13,7 @@ impl<T> Container for BinaryHeap<T> {
     type Value = T;
 }
 
-impl<T> WithCapacity for BinaryHeap<T> {
+impl<T: Ord> WithCapacity for BinaryHeap<T> {
     #[inline(always)]
     fn with_capacity(capacity: usize) -> Self {
         BinaryHeap::with_capacity(capacity)
