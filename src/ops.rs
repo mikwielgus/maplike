@@ -662,7 +662,7 @@ where
 /// assert_eq!(deque.push(2.0), 1);
 /// assert_eq!(Get::get(&deque, &1), Some(&2.0));
 /// ```
-pub trait Push<K>: Keyed {
+pub trait Push<K>: Container {
     /// Return type of [`push`](Push::push).
     type Output;
 
@@ -692,7 +692,7 @@ pub trait Push<K>: Keyed {
 /// assert_eq!(deque.checked_push(2.0), Some(1));
 /// assert_eq!(Get::get(&deque, &1), Some(&2.0));
 /// ```
-pub trait CheckedPush<K>: Keyed {
+pub trait CheckedPush<K>: Container {
     /// Inner return type of [`checked_push`](CheckedPush::checked_push).
     type Output;
 
@@ -726,7 +726,7 @@ pub trait CheckedPush<K>: Keyed {
 /// assert_eq!(deque.pop(), Some(2.0));
 /// assert_eq!(deque.pop(), Some(1.0));
 /// ```
-pub trait Pop: Keyed {
+pub trait Pop: Container {
     /// Remove the last element of the collection, returning it.
     ///
     /// If `Push` is also implemented, calling `Pop` should revert the previous
@@ -861,7 +861,7 @@ pub trait Len {
 /// assert_eq!(vec.len(), 1);
 /// assert_eq!(vec.get(&0), Some(&1.0));
 /// ```
-pub trait Resize: Keyed {
+pub trait Resize: Container {
     /// Resize the collection to the given length.
     ///
     /// If `new_len` is greater than the current length, the collection is expanded
