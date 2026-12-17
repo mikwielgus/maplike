@@ -10,7 +10,9 @@ use geo_types::{
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Resize, Set};
+use crate::ops::{
+    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Resize, Set,
+};
 
 macro_rules! impl_traits_for_geo_noncollection {
     ($($ty:ident),* $(,)?) => {

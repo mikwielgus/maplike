@@ -1245,6 +1245,22 @@ mod alloc_tests {
         let items: Vec<(usize, i32)> = IntoIter::into_iter(c).collect();
         assert_eq!(items, vec![(0, 10), (1, 20), (2, 30)]);
     }
+
+    #[test]
+    fn test_traits_on_binary_heap() {
+        use maplike::iter::{IntoValues, Values};
+        use std::collections::BinaryHeap;
+
+        let heap = BinaryHeap::from([3i32, 1, 2]);
+        let mut values: Vec<i32> = Values::values(&heap).copied().collect();
+        values.sort();
+        assert_eq!(values, vec![1, 2, 3]);
+
+        let heap = BinaryHeap::from([4i32, 5]);
+        let mut values: Vec<i32> = IntoValues::into_values(heap).collect();
+        values.sort();
+        assert_eq!(values, vec![4, 5]);
+    }
 }
 
 mod array_tests {
@@ -1296,8 +1312,14 @@ mod option_tests {
         c.modify(&0, |v| *v = i32::from_usize(12));
         assert_eq!(c.get(&0), Some(&i32::from_usize(12)));
 
-        assert_eq!(c.push_evicting(i32::from_usize(13)), Some(i32::from_usize(12)));
-        assert_eq!(c.push_evicting(i32::from_usize(14)), Some(i32::from_usize(13)));
+        assert_eq!(
+            c.push_evicting(i32::from_usize(13)),
+            Some(i32::from_usize(12))
+        );
+        assert_eq!(
+            c.push_evicting(i32::from_usize(14)),
+            Some(i32::from_usize(13))
+        );
         assert_eq!(c.get(&0), Some(&i32::from_usize(14)));
 
         assert_eq!(c.remove(&1), None);
