@@ -8,7 +8,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put, Remove,
+    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, PushEvicting, Remove,
     Set, SetOrExpandTo,
 };
 
@@ -129,9 +129,9 @@ impl<V, C: stable_vec::core::Core<V>> CheckedPush<usize> for StableVecFacade<V, 
     }
 }
 
-impl<V, C: stable_vec::core::Core<V>> Put<V> for StableVecFacade<V, C> {
+impl<V, C: stable_vec::core::Core<V>> PushEvicting<V> for StableVecFacade<V, C> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
+    fn push_evicting(&mut self, value: V) -> Option<V> {
         StableVecFacade::push(self, value);
 
         None

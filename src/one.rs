@@ -7,7 +7,7 @@
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{ContainsKey, Get, Len, Modify, Put, Set, SetOrExpandTo};
+use crate::ops::{ContainsKey, Get, Len, Modify, PushEvicting, Set, SetOrExpandTo};
 
 /// A collection that holds exactly one element.
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
@@ -152,17 +152,17 @@ impl<V> One<V> {
 // No implementation of `Remove` because there is always exactly one element.
 // Removing an element would violate this invariant property.
 
-impl<V> Put<V> for One<V> {
+impl<V> PushEvicting<V> for One<V> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
-        One::put(self, value)
+    fn push_evicting(&mut self, value: V) -> Option<V> {
+        One::push_evicting(self, value)
     }
 }
 
 impl<V> One<V> {
-    /// Put a new value in the container.
+    /// PushEvicting a new value in the container.
     #[inline(always)]
-    pub fn put(&mut self, value: V) -> Option<V> {
+    pub fn push_evicting(&mut self, value: V) -> Option<V> {
         Some(core::mem::replace(&mut self.value, value))
     }
 }

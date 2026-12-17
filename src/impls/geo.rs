@@ -10,7 +10,7 @@ use geo_types::{
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set};
+use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Resize, Set};
 
 macro_rules! impl_traits_for_geo_noncollection {
     ($($ty:ident),* $(,)?) => {
@@ -69,9 +69,9 @@ macro_rules! impl_traits_for_geo_noncollection {
                 }
             }
 
-            impl<T: CoordNum> Put<$ty<T>> for $ty<T> {
+            impl<T: CoordNum> PushEvicting<$ty<T>> for $ty<T> {
                 #[inline(always)]
-                fn put(&mut self, value: Self) -> Option<Self> {
+                fn push_evicting(&mut self, value: Self) -> Option<Self> {
                     Some(core::mem::replace(self, value))
                 }
             }
@@ -201,9 +201,9 @@ macro_rules! impl_traits_for_geo_veclike {
             }
         }
 
-        impl<T: CoordNum> Put<$value> for $wrapper<T> {
+        impl<T: CoordNum> PushEvicting<$value> for $wrapper<T> {
             #[inline(always)]
-            fn put(&mut self, value: $value) -> Option<$value> {
+            fn push_evicting(&mut self, value: $value) -> Option<$value> {
                 alloc_::vec::Vec::push(&mut self.0, value);
 
                 None

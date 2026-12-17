@@ -7,7 +7,7 @@ use alloc_::boxed::Box;
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{ContainsKey, Get, Len, Modify, Put, Set, SetOrExpandTo};
+use crate::ops::{ContainsKey, Get, Len, Modify, PushEvicting, Set, SetOrExpandTo};
 
 impl<V> Container for Box<V> {
     type Value = V;
@@ -68,9 +68,9 @@ impl<V> Modify<usize> for Box<V> {
     }
 }
 
-impl<V> Put<V> for Box<V> {
+impl<V> PushEvicting<V> for Box<V> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
+    fn push_evicting(&mut self, value: V) -> Option<V> {
         Some(core::mem::replace(&mut *self, value))
     }
 }

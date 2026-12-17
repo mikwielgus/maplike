@@ -10,7 +10,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
+    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, PushEvicting, Remove, Set, SetOrExpandTo,
 };
 
 impl<K> Container for VecSet<K> {
@@ -106,9 +106,9 @@ where
     }
 }
 
-impl<V: Eq> Put<V> for VecSet<V> {
+impl<V: Eq> PushEvicting<V> for VecSet<V> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
+    fn push_evicting(&mut self, value: V) -> Option<V> {
         VecSet::insert(self, value);
 
         None

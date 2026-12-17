@@ -11,7 +11,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithCapacityAndHasher, WithHasher, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
+    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, PushEvicting, Remove, Set, SetOrExpandTo,
 };
 
 impl<K, S> Container for HashSet<K, S> {
@@ -121,9 +121,9 @@ where
     }
 }
 
-impl<V: Eq + Hash, S: BuildHasher> Put<V> for HashSet<V, S> {
+impl<V: Eq + Hash, S: BuildHasher> PushEvicting<V> for HashSet<V, S> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
+    fn push_evicting(&mut self, value: V) -> Option<V> {
         HashSet::insert(self, value);
 
         None

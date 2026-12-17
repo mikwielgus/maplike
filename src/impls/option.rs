@@ -5,7 +5,9 @@
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{Clear, ContainsKey, Get, Insert, Len, Modify, Put, Remove, Set, SetOrExpandTo};
+use crate::ops::{
+    Clear, ContainsKey, Get, Insert, Len, Modify, PushEvicting, Remove, Set, SetOrExpandTo,
+};
 
 impl<V> Container for Option<V> {
     type Value = V;
@@ -77,7 +79,7 @@ impl<V> Insert<usize> for Option<V> {
         if self.contains_key(&key) {
             Set::set(self, key, value)
         } else {
-            Put::put(self, value)
+            PushEvicting::push_evicting(self, value)
         }
     }
 }
@@ -91,9 +93,9 @@ impl<V> Remove<usize> for Option<V> {
     }
 }
 
-impl<V> Put<V> for Option<V> {
+impl<V> PushEvicting<V> for Option<V> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
+    fn push_evicting(&mut self, value: V) -> Option<V> {
         self.replace(value)
     }
 }

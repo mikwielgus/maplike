@@ -7,7 +7,7 @@ use alloc_::collections::LinkedList;
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Set};
+use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, PushEvicting, Set};
 
 impl<V> Container for LinkedList<V> {
     type Value = V;
@@ -87,9 +87,9 @@ impl<V> Pop for LinkedList<V> {
     }
 }
 
-impl<V> Put<V> for LinkedList<V> {
+impl<V> PushEvicting<V> for LinkedList<V> {
     #[inline(always)]
-    fn put(&mut self, value: V) -> Option<V> {
+    fn push_evicting(&mut self, value: V) -> Option<V> {
         LinkedList::push_back(self, value);
 
         None
