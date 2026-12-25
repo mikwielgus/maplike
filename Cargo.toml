@@ -110,7 +110,7 @@ vecmap = { package = "vecmap-rs", version = "0.3", optional = true, default-feat
 rstar = { version = "0.14", optional = true }
 slab = { version = "0.4", optional = true, default-features = false }
 slotmap = { version = "1.1", optional = true, default-features = false }
-smallvec = { version = "1.16", optional = true }
+smallvec = { version = "2.0", optional = true }
 stable-vec = { version = "0.4", optional = true }
 thin-vec = { version = "0.2", optional = true, default-features = false }
 thunderdome = { version = "0.6", optional = true }
@@ -127,7 +127,7 @@ slotmap = { version = "1", default-features = false }
 stable-vec = "0.4"
 thunderdome = "0.6"
 rstar = "0.14"
-smallvec = "1"
+smallvec = "2"
 arrayvec = "0.7"
 thin-vec = { version = "0.2", default-features = false }
 tinyvec = { version = "1", features = ["alloc"] }
