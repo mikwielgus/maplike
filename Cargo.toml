@@ -145,7 +145,7 @@ pre-release-hook = [
   "check-release",
   "-p",
   "{{crate_name}}",
-  "--baseline-version",
+  "--baseline-rev",
   "{{prev_version}}",
 ]
 pre-release-replacements = [
