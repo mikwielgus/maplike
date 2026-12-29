@@ -662,7 +662,7 @@ where
 /// assert_eq!(deque.push(2.0), 1);
 /// assert_eq!(Get::get(&deque, &1), Some(&2.0));
 /// ```
-pub trait Push<K>: Container {
+pub trait Push: Container {
     /// Return type of [`push`](Push::push).
     type Output;
 
@@ -692,7 +692,7 @@ pub trait Push<K>: Container {
 /// assert_eq!(deque.checked_push(2.0), Some(1));
 /// assert_eq!(Get::get(&deque, &1), Some(&2.0));
 /// ```
-pub trait CheckedPush<K>: Container {
+pub trait CheckedPush: Container {
     /// Inner return type of [`checked_push`](CheckedPush::checked_push).
     type Output;
 

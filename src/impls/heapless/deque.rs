@@ -69,7 +69,7 @@ impl<T, const N: usize> Modify<usize> for Deque<T, N> {
     }
 }
 
-impl<T, const N: usize> CheckedPush<usize> for Deque<T, N> {
+impl<T, const N: usize> CheckedPush for Deque<T, N> {
     type Output = usize;
 
     #[inline(always)]

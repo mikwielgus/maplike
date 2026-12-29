@@ -78,7 +78,7 @@ impl<V> Remove<usize> for Slab<V> {
     }
 }
 
-impl<V> Push<usize> for Slab<V> {
+impl<V> Push for Slab<V> {
     type Output = usize;
 
     #[inline(always)]
@@ -87,7 +87,7 @@ impl<V> Push<usize> for Slab<V> {
     }
 }
 
-impl<V> CheckedPush<usize> for Slab<V> {
+impl<V> CheckedPush for Slab<V> {
     type Output = usize;
 
     #[inline(always)]

@@ -85,7 +85,7 @@ impl<V> Modify<usize> for ThinVec<V> {
     }
 }
 
-impl<V> Push<usize> for ThinVec<V> {
+impl<V> Push for ThinVec<V> {
     type Output = usize;
 
     #[inline(always)]
@@ -96,7 +96,7 @@ impl<V> Push<usize> for ThinVec<V> {
     }
 }
 
-impl<V> CheckedPush<usize> for ThinVec<V> {
+impl<V> CheckedPush for ThinVec<V> {
     type Output = usize;
 
     #[inline(always)]

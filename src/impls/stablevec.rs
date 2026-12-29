@@ -110,7 +110,7 @@ impl<V, C: stable_vec::core::Core<V>> Remove<usize> for StableVecFacade<V, C> {
     }
 }
 
-impl<V, C: stable_vec::core::Core<V>> Push<usize> for StableVecFacade<V, C> {
+impl<V, C: stable_vec::core::Core<V>> Push for StableVecFacade<V, C> {
     type Output = usize;
 
     #[inline(always)]
@@ -119,7 +119,7 @@ impl<V, C: stable_vec::core::Core<V>> Push<usize> for StableVecFacade<V, C> {
     }
 }
 
-impl<V, C: stable_vec::core::Core<V>> CheckedPush<usize> for StableVecFacade<V, C> {
+impl<V, C: stable_vec::core::Core<V>> CheckedPush for StableVecFacade<V, C> {
     type Output = usize;
 
     #[inline(always)]

@@ -174,7 +174,7 @@ macro_rules! impl_traits_for_geo_veclike {
             }
         }
 
-        impl<T: CoordNum> Push<usize> for $wrapper<T> {
+        impl<T: CoordNum> Push for $wrapper<T> {
             type Output = usize;
 
             #[inline(always)]
@@ -185,7 +185,7 @@ macro_rules! impl_traits_for_geo_veclike {
             }
         }
 
-        impl<T: CoordNum> CheckedPush<usize> for $wrapper<T> {
+        impl<T: CoordNum> CheckedPush for $wrapper<T> {
             type Output = usize;
 
             #[inline(always)]

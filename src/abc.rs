@@ -174,8 +174,11 @@ impl<K, T: Index<K> + Get<K> + Set<K> + Len> Arraylike<K> for T {}
 /// assert_eq!(deque.into_iter().collect::<Vec<_>>(), vec![70.0, 80.0, 90.0]);
 /// ```
 pub trait Veclike<K>:
-    Index<K> + Get<K> + Set<K> + Push<K> + CheckedPush<K> + Pop + Clear + Len
+    Index<K> + Get<K> + Set<K> + Push<Output = K> + CheckedPush<Output = K> + Pop + Clear + Len
 {
 }
 
-impl<K, T: Arraylike<K> + Push<K> + CheckedPush<K> + Pop + Clear> Veclike<K> for T {}
+impl<K, T: Arraylike<K> + Push<Output = K> + CheckedPush<Output = K> + Pop + Clear> Veclike<K>
+    for T
+{
+}

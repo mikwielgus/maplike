@@ -60,7 +60,7 @@ impl<V> Modify<usize> for LinkedList<V> {
     }
 }
 
-impl<V> Push<usize> for LinkedList<V> {
+impl<V> Push for LinkedList<V> {
     type Output = usize;
 
     #[inline(always)]
@@ -71,7 +71,7 @@ impl<V> Push<usize> for LinkedList<V> {
     }
 }
 
-impl<V> CheckedPush<usize> for LinkedList<V> {
+impl<V> CheckedPush for LinkedList<V> {
     type Output = usize;
 
     #[inline(always)]

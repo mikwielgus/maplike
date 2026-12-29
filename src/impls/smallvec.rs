@@ -88,7 +88,7 @@ impl<A: Array> Modify<usize> for SmallVec<A> {
     }
 }
 
-impl<A: Array> Push<usize> for SmallVec<A> {
+impl<A: Array> Push for SmallVec<A> {
     type Output = usize;
 
     #[inline(always)]
@@ -99,7 +99,7 @@ impl<A: Array> Push<usize> for SmallVec<A> {
     }
 }
 
-impl<A: Array> CheckedPush<usize> for SmallVec<A> {
+impl<A: Array> CheckedPush for SmallVec<A> {
     type Output = usize;
 
     #[inline(always)]

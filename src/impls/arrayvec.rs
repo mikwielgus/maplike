@@ -65,7 +65,7 @@ impl<T, const CAP: usize> Modify<usize> for ArrayVec<T, CAP> {
     }
 }
 
-impl<T, const CAP: usize> CheckedPush<usize> for ArrayVec<T, CAP> {
+impl<T, const CAP: usize> CheckedPush for ArrayVec<T, CAP> {
     type Output = usize;
 
     #[inline(always)]

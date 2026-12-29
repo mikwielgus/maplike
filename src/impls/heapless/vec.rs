@@ -69,7 +69,7 @@ impl<T, const N: usize> Modify<usize> for Vec<T, N> {
     }
 }
 
-impl<T, const N: usize> CheckedPush<usize> for Vec<T, N> {
+impl<T, const N: usize> CheckedPush for Vec<T, N> {
     type Output = usize;
 
     #[inline(always)]

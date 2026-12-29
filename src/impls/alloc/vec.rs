@@ -85,7 +85,7 @@ impl<V> Modify<usize> for Vec<V> {
     }
 }
 
-impl<V> Push<usize> for Vec<V> {
+impl<V> Push for Vec<V> {
     type Output = usize;
 
     #[inline(always)]
@@ -96,7 +96,7 @@ impl<V> Push<usize> for Vec<V> {
     }
 }
 
-impl<V> CheckedPush<usize> for Vec<V> {
+impl<V> CheckedPush for Vec<V> {
     type Output = usize;
 
     #[inline(always)]

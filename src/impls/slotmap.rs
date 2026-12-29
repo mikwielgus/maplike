@@ -85,7 +85,7 @@ impl<K: Key, V> Remove<K> for SlotMap<K, V> {
     }
 }
 
-impl<K: Key, V> Push<K> for SlotMap<K, V> {
+impl<K: Key, V> Push for SlotMap<K, V> {
     type Output = K;
 
     #[inline(always)]
@@ -94,7 +94,7 @@ impl<K: Key, V> Push<K> for SlotMap<K, V> {
     }
 }
 
-impl<K: Key, V> CheckedPush<K> for SlotMap<K, V> {
+impl<K: Key, V> CheckedPush for SlotMap<K, V> {
     type Output = K;
 
     #[inline(always)]
@@ -237,7 +237,7 @@ impl<K: Key, V> Remove<K> for DenseSlotMap<K, V> {
     }
 }
 
-impl<K: Key, V> Push<K> for DenseSlotMap<K, V> {
+impl<K: Key, V> Push for DenseSlotMap<K, V> {
     type Output = K;
 
     #[inline(always)]
@@ -246,7 +246,7 @@ impl<K: Key, V> Push<K> for DenseSlotMap<K, V> {
     }
 }
 
-impl<K: Key, V> CheckedPush<K> for DenseSlotMap<K, V> {
+impl<K: Key, V> CheckedPush for DenseSlotMap<K, V> {
     type Output = K;
 
     #[inline(always)]

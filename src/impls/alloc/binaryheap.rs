@@ -30,7 +30,7 @@ impl<T: Ord> WithOne<T> for BinaryHeap<T> {
     }
 }
 
-impl<T: Ord> Push<()> for BinaryHeap<T> {
+impl<T: Ord> Push for BinaryHeap<T> {
     type Output = ();
 
     #[inline(always)]
@@ -39,7 +39,7 @@ impl<T: Ord> Push<()> for BinaryHeap<T> {
     }
 }
 
-impl<T: Ord> CheckedPush<()> for BinaryHeap<T> {
+impl<T: Ord> CheckedPush for BinaryHeap<T> {
     type Output = ();
 
     #[inline(always)]

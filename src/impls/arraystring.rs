@@ -26,7 +26,7 @@ impl<const CAP: usize> WithOne<char> for ArrayString<CAP> {
     }
 }
 
-impl<const CAP: usize> CheckedPush<usize> for ArrayString<CAP> {
+impl<const CAP: usize> CheckedPush for ArrayString<CAP> {
     type Output = usize;
 
     #[inline(always)]

@@ -85,7 +85,7 @@ impl<V> Modify<usize> for VecDeque<V> {
     }
 }
 
-impl<V> Push<usize> for VecDeque<V> {
+impl<V> Push for VecDeque<V> {
     type Output = usize;
 
     #[inline(always)]
@@ -96,7 +96,7 @@ impl<V> Push<usize> for VecDeque<V> {
     }
 }
 
-impl<V> CheckedPush<usize> for VecDeque<V> {
+impl<V> CheckedPush for VecDeque<V> {
     type Output = usize;
 
     #[inline(always)]

@@ -107,7 +107,7 @@ impl<V> Remove<Index> for Arena<V> {
     }
 }
 
-impl<V> Push<Index> for Arena<V> {
+impl<V> Push for Arena<V> {
     type Output = Index;
 
     #[inline(always)]
@@ -116,7 +116,7 @@ impl<V> Push<Index> for Arena<V> {
     }
 }
 
-impl<V> CheckedPush<Index> for Arena<V> {
+impl<V> CheckedPush for Arena<V> {
     type Output = Index;
 
     #[inline(always)]
