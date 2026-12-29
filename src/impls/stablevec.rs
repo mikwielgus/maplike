@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put, Remove,
-    Set, SetOrExpandTo,
+    Capacity, CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put,
+    Remove, Set, SetOrExpandTo,
 };
 
 impl<V, C: stable_vec::core::Core<V>> Container for StableVecFacade<V, C> {
@@ -148,6 +148,13 @@ impl<V, C: stable_vec::core::Core<V>> Len for StableVecFacade<V, C> {
     #[inline(always)]
     fn len(&self) -> usize {
         StableVecFacade::num_elements(self)
+    }
+}
+
+impl<V, C: stable_vec::core::Core<V>> Capacity for StableVecFacade<V, C> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        StableVecFacade::capacity(self)
     }
 }
 

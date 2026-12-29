@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set, SetOrExpandTo,
-    ShiftRemove,
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set,
+    SetOrExpandTo, ShiftRemove,
 };
 
 impl<V> Container for VecDeque<V> {
@@ -141,6 +141,13 @@ impl<V> Len for VecDeque<V> {
     #[inline(always)]
     fn len(&self) -> usize {
         VecDeque::len(self)
+    }
+}
+
+impl<V> Capacity for VecDeque<V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        VecDeque::capacity(self)
     }
 }
 

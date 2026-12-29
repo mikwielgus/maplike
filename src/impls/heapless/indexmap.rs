@@ -9,7 +9,7 @@ use heapless::IndexMap;
 
 use crate::abc::{Container, Keyed};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
-use crate::ops::{CheckedInsert, Clear, ContainsKey, Get, Len, Modify, Remove, Set};
+use crate::ops::{Capacity, CheckedInsert, Clear, ContainsKey, Get, Len, Modify, Remove, Set};
 
 impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> Container for IndexMap<K, V, S, N> {
     type Value = V;
@@ -99,6 +99,13 @@ impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> Len for IndexMap<K, V, S, 
     #[inline(always)]
     fn len(&self) -> usize {
         IndexMap::len(self)
+    }
+}
+
+impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> Capacity for IndexMap<K, V, S, N> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        IndexMap::capacity(self)
     }
 }
 

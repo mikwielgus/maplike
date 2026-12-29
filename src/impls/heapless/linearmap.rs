@@ -8,7 +8,7 @@ use heapless::LinearMap;
 
 use crate::abc::{Container, Keyed};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
-use crate::ops::{CheckedInsert, Clear, ContainsKey, Get, Len, Modify, Remove, Set};
+use crate::ops::{Capacity, CheckedInsert, Clear, ContainsKey, Get, Len, Modify, Remove, Set};
 
 impl<K: Eq, V, const N: usize> Container for LinearMap<K, V, N> {
     type Value = V;
@@ -94,6 +94,13 @@ impl<K: Eq, V, const N: usize> Len for LinearMap<K, V, N> {
     #[inline(always)]
     fn len(&self) -> usize {
         LinearMap::len(self)
+    }
+}
+
+impl<K: Eq, V, const N: usize> Capacity for LinearMap<K, V, N> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        LinearMap::capacity(self)
     }
 }
 

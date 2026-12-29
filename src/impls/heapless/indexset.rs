@@ -9,7 +9,7 @@ use heapless::IndexSet;
 
 use crate::abc::{Container, Keyed};
 use crate::iter::{Iter, Values, ValuesFromKeyValuePairs};
-use crate::ops::{CheckedInsert, Clear, ContainsKey, Get, Len, Remove};
+use crate::ops::{Capacity, CheckedInsert, Clear, ContainsKey, Get, Len, Remove};
 
 impl<K: Eq + Hash, S: BuildHasher, const N: usize> Container for IndexSet<K, S, N> {
     type Value = ();
@@ -74,6 +74,13 @@ impl<K: Eq + Hash, S: BuildHasher, const N: usize> Len for IndexSet<K, S, N> {
     #[inline(always)]
     fn len(&self) -> usize {
         IndexSet::len(self)
+    }
+}
+
+impl<K: Eq + Hash, S: BuildHasher, const N: usize> Capacity for IndexSet<K, S, N> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        IndexSet::capacity(self)
     }
 }
 

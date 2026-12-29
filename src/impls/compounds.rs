@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use crate::abc::{Container, Keyed};
-use crate::ops::{ContainsKey, Get, Len, Modify, Set};
+use crate::ops::{Capacity, ContainsKey, Get, Len, Modify, Set};
 
 macro_rules! impl_keyed_for_tuple {
     ($($idx:tt $typ:ident),+) => {
@@ -82,6 +82,13 @@ impl<V, const N: usize> Modify<usize> for [V; N] {
 impl<V, const N: usize> Len for [V; N] {
     #[inline(always)]
     fn len(&self) -> usize {
+        N
+    }
+}
+
+impl<V, const N: usize> Capacity for [V; N] {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
         N
     }
 }

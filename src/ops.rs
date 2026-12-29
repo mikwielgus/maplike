@@ -863,6 +863,37 @@ pub trait Len {
     fn len(&self) -> usize;
 }
 
+/// Returns the total number of elements the container can hold without
+/// reallocating or at all.
+///
+/// # Examples
+///
+/// ```
+/// use maplike::ops::Capacity;
+/// use std::collections::{HashMap, VecDeque};
+///
+/// // Works for `Vec`.
+/// let vec = Vec::<f64>::with_capacity(3);
+/// assert_eq!(vec.capacity(), 3);
+///
+/// // Works for `[T; N]`.
+/// let arr = [1.0, 2.0, 3.0];
+/// assert_eq!(arr.capacity(), 3);
+///
+/// // Works for `VecDeque`.
+/// let deque = VecDeque::<f64>::with_capacity(3);
+/// assert_eq!(deque.capacity(), 3);
+///
+/// // Works for `HashMap`.
+/// let hashmap = HashMap::<usize, f64>::with_capacity(0);
+/// assert_eq!(hashmap.capacity(), 0);
+/// ```
+pub trait Capacity {
+    /// Returns the total number of elements the container can hold without
+    /// reallocating or at all.
+    fn capacity(&self) -> usize;
+}
+
 /// Resize the collection to the given length.
 ///
 /// If `new_len` is greater than the current length, the collection is expanded

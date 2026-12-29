@@ -10,7 +10,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
+    Capacity, CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
 };
 
 impl<K> Container for VecSet<K> {
@@ -126,6 +126,13 @@ impl<K> Len for VecSet<K> {
     #[inline(always)]
     fn len(&self) -> usize {
         VecSet::len(self)
+    }
+}
+
+impl<K> Capacity for VecSet<K> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        VecSet::capacity(self)
     }
 }
 

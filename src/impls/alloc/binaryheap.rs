@@ -7,7 +7,7 @@ use alloc_::collections::BinaryHeap;
 use crate::abc::Container;
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoValues, Values};
-use crate::ops::{CheckedPush, Clear, Len, PopMax, Push, Put};
+use crate::ops::{Capacity, CheckedPush, Clear, Len, PopMax, Push, Put};
 
 impl<T> Container for BinaryHeap<T> {
     type Value = T;
@@ -77,6 +77,13 @@ impl<T> Len for BinaryHeap<T> {
     #[inline(always)]
     fn len(&self) -> usize {
         BinaryHeap::len(self)
+    }
+}
+
+impl<T> Capacity for BinaryHeap<T> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        BinaryHeap::capacity(self)
     }
 }
 

@@ -13,8 +13,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithCapacityAndHasher, WithHasher, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put, Remove,
-    Set, SetOrExpandTo,
+    Capacity, CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put,
+    Remove, Set, SetOrExpandTo,
 };
 
 impl<K: Key, V> Container for SlotMap<K, V> {
@@ -123,6 +123,13 @@ impl<K: Key, V> Len for SlotMap<K, V> {
     #[inline(always)]
     fn len(&self) -> usize {
         SlotMap::len(self)
+    }
+}
+
+impl<K: Key, V> Capacity for SlotMap<K, V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        SlotMap::capacity(self)
     }
 }
 
@@ -271,6 +278,13 @@ impl<K: Key, V> Len for DenseSlotMap<K, V> {
     }
 }
 
+impl<K: Key, V> Capacity for DenseSlotMap<K, V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        DenseSlotMap::capacity(self)
+    }
+}
+
 impl<'a, K: Key + 'a, V: 'a> Values<'a> for DenseSlotMap<K, V> {
     type Values = slotmap::dense::Values<'a, K, V>;
 
@@ -403,6 +417,13 @@ impl<K: Key, V> Len for SecondaryMap<K, V> {
     #[inline(always)]
     fn len(&self) -> usize {
         SecondaryMap::len(self)
+    }
+}
+
+impl<K: Key, V> Capacity for SecondaryMap<K, V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        SecondaryMap::capacity(self)
     }
 }
 
@@ -567,6 +588,14 @@ impl<K: Key, V, S: BuildHasher> Len for SparseSecondaryMap<K, V, S> {
     #[inline(always)]
     fn len(&self) -> usize {
         SparseSecondaryMap::len(self)
+    }
+}
+
+#[cfg(feature = "std")]
+impl<K: Key, V, S: BuildHasher> Capacity for SparseSecondaryMap<K, V, S> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        SparseSecondaryMap::capacity(self)
     }
 }
 

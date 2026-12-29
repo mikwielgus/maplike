@@ -7,7 +7,9 @@ use arrayvec::ArrayVec;
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Put, Set, ShiftRemove};
+use crate::ops::{
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Put, Set, ShiftRemove,
+};
 
 impl<T, const CAP: usize> Container for ArrayVec<T, CAP> {
     type Value = T;
@@ -113,6 +115,13 @@ impl<T, const CAP: usize> Len for ArrayVec<T, CAP> {
     #[inline(always)]
     fn len(&self) -> usize {
         ArrayVec::len(self)
+    }
+}
+
+impl<T, const CAP: usize> Capacity for ArrayVec<T, CAP> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        ArrayVec::capacity(self)
     }
 }
 

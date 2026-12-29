@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set, SetOrExpandTo,
-    ShiftRemove,
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set,
+    SetOrExpandTo, ShiftRemove,
 };
 
 impl<A: Array> Container for ArrayVec<A> {
@@ -142,6 +142,13 @@ impl<A: Array> Len for ArrayVec<A> {
     #[inline(always)]
     fn len(&self) -> usize {
         ArrayVec::len(self)
+    }
+}
+
+impl<A: Array> Capacity for ArrayVec<A> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        ArrayVec::capacity(self)
     }
 }
 
@@ -329,6 +336,13 @@ impl<A: Array> Len for TinyVec<A> {
     #[inline(always)]
     fn len(&self) -> usize {
         TinyVec::len(self)
+    }
+}
+
+impl<A: Array> Capacity for TinyVec<A> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        TinyVec::capacity(self)
     }
 }
 

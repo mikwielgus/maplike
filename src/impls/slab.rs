@@ -7,7 +7,9 @@ use slab::Slab;
 use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Push, Put, Remove, Set};
+use crate::ops::{
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Push, Put, Remove, Set,
+};
 
 impl<V> Container for Slab<V> {
     type Value = V;
@@ -114,6 +116,13 @@ impl<V> Len for Slab<V> {
     #[inline(always)]
     fn len(&self) -> usize {
         Slab::len(self)
+    }
+}
+
+impl<V> Capacity for Slab<V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        Slab::capacity(self)
     }
 }
 

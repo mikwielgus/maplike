@@ -14,7 +14,8 @@ use crate::ctors::{WithCapacity, WithCapacityAndHasher, WithHasher};
 use crate::entry::{CombinedEntry, Entry, OccupiedEntry, VacantEntry};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Modify, Remove, Set, SetOrExpandTo,
+    Capacity, CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Modify, Remove, Set,
+    SetOrExpandTo,
 };
 
 impl<K, V, S> Container for HashMap<K, V, S> {
@@ -135,6 +136,13 @@ impl<K, V, S> Len for HashMap<K, V, S> {
     #[inline(always)]
     fn len(&self) -> usize {
         HashMap::len(self)
+    }
+}
+
+impl<K, V, S> Capacity for HashMap<K, V, S> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        HashMap::capacity(self)
     }
 }
 

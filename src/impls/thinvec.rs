@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set, SetOrExpandTo,
-    ShiftRemove, SwapRemove,
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Resize, Set,
+    SetOrExpandTo, ShiftRemove, SwapRemove,
 };
 
 impl<V> Container for ThinVec<V> {
@@ -150,6 +150,13 @@ impl<V> Len for ThinVec<V> {
     #[inline(always)]
     fn len(&self) -> usize {
         ThinVec::len(self)
+    }
+}
+
+impl<V> Capacity for ThinVec<V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        ThinVec::capacity(self)
     }
 }
 

@@ -91,7 +91,8 @@ together
 [`Push`](https://docs.rs/maplike/latest/maplike/ops/trait.Push.html),
 [`Pop`](https://docs.rs/maplike/latest/maplike/ops/trait.Pop.html),
 [`Clear`](https://docs.rs/maplike/latest/maplike/ops/trait.Clear.html),
-[`Len`](https://docs.rs/maplike/latest/maplike/ops/trait.Len.html), and
+[`Len`](https://docs.rs/maplike/latest/maplike/ops/trait.Len.html),
+[`Capacity`](https://docs.rs/maplike/latest/maplike/ops/trait.Capacity.html), and
 [`Index`](https://doc.rust-lang.org/std/ops/trait.Index.html), thus allowing
 for code that is generic over
 [`Vec`](https://doc.rust-lang.org/std/vec/struct.Vec.html),
@@ -196,6 +197,7 @@ array-like, and vec-like data structures:
 [`.put()`](https://docs.rs/maplike/latest/maplike/ops/trait.Put.html#tymethod.put),
 [`.clear()`](https://docs.rs/maplike/latest/maplike/ops/trait.Clear.html#tymethod.clear),
 [`.len()`](https://docs.rs/maplike/latest/maplike/ops/trait.Len.html#tymethod.len),
+[`.capacity()`](https://docs.rs/maplike/latest/maplike/ops/trait.Capacity.html#tymethod.capacity),
 [`.resize()`](https://docs.rs/maplike/latest/maplike/ops/trait.Resize.html#tymethod.resize),
 [`.values()`](https://docs.rs/maplike/latest/maplike/iter/trait.Values.html#tymethod.values),
 [`.into_values()`](https://docs.rs/maplike/latest/maplike/iter/trait.IntoValues.html#tymethod.into_values),

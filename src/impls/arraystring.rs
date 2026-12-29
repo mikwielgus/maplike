@@ -6,7 +6,7 @@ use arrayvec::ArrayString;
 
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
-use crate::ops::{CheckedPush, Clear, Len, Pop, Put};
+use crate::ops::{Capacity, CheckedPush, Clear, Len, Pop, Put};
 
 impl<const CAP: usize> Container for ArrayString<CAP> {
     type Value = char;
@@ -68,5 +68,12 @@ impl<const CAP: usize> Len for ArrayString<CAP> {
     #[inline(always)]
     fn len(&self) -> usize {
         self.chars().count()
+    }
+}
+
+impl<const CAP: usize> Capacity for ArrayString<CAP> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        ArrayString::capacity(self)
     }
 }

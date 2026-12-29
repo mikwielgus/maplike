@@ -10,7 +10,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::WithCapacity;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Modify, Remove, Set, SetOrExpandTo,
+    Capacity, CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Modify, Remove, Set,
+    SetOrExpandTo,
 };
 
 impl<K, V> Container for VecMap<K, V> {
@@ -121,6 +122,13 @@ impl<K, V> Len for VecMap<K, V> {
     #[inline(always)]
     fn len(&self) -> usize {
         VecMap::len(self)
+    }
+}
+
+impl<K, V> Capacity for VecMap<K, V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        VecMap::capacity(self)
     }
 }
 

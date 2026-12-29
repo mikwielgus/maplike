@@ -11,7 +11,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithCapacityAndHasher, WithHasher, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
+    Capacity, CheckedInsert, Clear, ContainsKey, Get, Insert, Len, Put, Remove, Set, SetOrExpandTo,
 };
 
 impl<K, S> Container for IndexSet<K, S> {
@@ -141,6 +141,13 @@ impl<K, S> Len for IndexSet<K, S> {
     #[inline(always)]
     fn len(&self) -> usize {
         IndexSet::len(self)
+    }
+}
+
+impl<K, S> Capacity for IndexSet<K, S> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        IndexSet::capacity(self)
     }
 }
 

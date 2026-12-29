@@ -7,7 +7,9 @@ use heapless::Vec;
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Set, ShiftRemove};
+use crate::ops::{
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Set, ShiftRemove,
+};
 
 impl<T, const N: usize> Container for Vec<T, N> {
     type Value = T;
@@ -108,6 +110,13 @@ impl<T, const N: usize> Len for Vec<T, N> {
     #[inline(always)]
     fn len(&self) -> usize {
         self.as_slice().len()
+    }
+}
+
+impl<T, const N: usize> Capacity for Vec<T, N> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        Vec::capacity(self)
     }
 }
 

@@ -8,8 +8,8 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::{WithCapacity, WithOne};
 use crate::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
 use crate::ops::{
-    CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put, Remove,
-    Set, SetOrExpandTo,
+    Capacity, CheckedInsert, CheckedPush, Clear, ContainsKey, Get, Insert, Len, Modify, Push, Put,
+    Remove, Set, SetOrExpandTo,
 };
 
 impl<V> Container for Arena<V> {
@@ -145,6 +145,13 @@ impl<V> Len for Arena<V> {
     #[inline(always)]
     fn len(&self) -> usize {
         Arena::len(self)
+    }
+}
+
+impl<V> Capacity for Arena<V> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        Arena::capacity(self)
     }
 }
 

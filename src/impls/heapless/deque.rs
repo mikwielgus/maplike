@@ -7,7 +7,9 @@ use heapless::Deque;
 use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
-use crate::ops::{CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Set, SwapRemove};
+use crate::ops::{
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Set, SwapRemove,
+};
 
 impl<T, const N: usize> Container for Deque<T, N> {
     type Value = T;
@@ -109,6 +111,13 @@ impl<T, const N: usize> Len for Deque<T, N> {
     #[inline(always)]
     fn len(&self) -> usize {
         Deque::len(self)
+    }
+}
+
+impl<T, const N: usize> Capacity for Deque<T, N> {
+    #[inline(always)]
+    fn capacity(&self) -> usize {
+        Deque::capacity(self)
     }
 }
 
