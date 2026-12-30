@@ -8,7 +8,7 @@ use crate::abc::{Container, Keyed};
 use crate::ctors::WithOne;
 use crate::iter::{IntoIter, IntoValues, Iter, Values};
 use crate::ops::{
-    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Put, Set, ShiftRemove,
+    Capacity, CheckedPush, Clear, ContainsKey, Get, Len, Modify, Pop, Push, Put, Set, ShiftRemove,
 };
 
 impl<T, const CAP: usize> Container for ArrayVec<T, CAP> {
@@ -65,12 +65,26 @@ impl<T, const CAP: usize> Modify<usize> for ArrayVec<T, CAP> {
     }
 }
 
+impl<T, const CAP: usize> Push for ArrayVec<T, CAP> {
+    type Output = usize;
+
+    #[inline(always)]
+    fn push(&mut self, value: T) -> Self::Output {
+        let index = self.len();
+
+        self.push(value);
+
+        index
+    }
+}
+
 impl<T, const CAP: usize> CheckedPush for ArrayVec<T, CAP> {
     type Output = usize;
 
     #[inline(always)]
     fn checked_push(&mut self, value: T) -> Option<usize> {
         let index = self.len();
+
         if ArrayVec::try_push(self, value).is_ok() {
             Some(index)
         } else {
