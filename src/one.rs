@@ -177,10 +177,16 @@ impl<V> Len for One<V> {
 }
 
 impl<V> One<V> {
-    /// Returns the number of elements in the container.
+    /// Returns the number of elements in the container. (always 1)
     #[inline(always)]
     pub fn len(&self) -> usize {
         1
+    }
+
+    /// Returns `true` if the container contains no elements. (always false)
+    #[inline(always)]
+    pub fn is_empty(&self) -> bool {
+        false
     }
 }
 
@@ -240,14 +246,17 @@ impl<V> IntoIter<usize> for One<V> {
 
     #[inline(always)]
     fn into_iter(self) -> Self::IntoIter {
-        One::into_iter(self)
+        IntoIterator::into_iter(self)
     }
 }
 
-impl<V> One<V> {
+impl<V> IntoIterator for One<V> {
+    type Item = (usize, V);
+    type IntoIter = core::iter::Enumerate<core::iter::Once<V>>;
+
     /// Consume the collection and yield owned key-value pairs.
     #[inline(always)]
-    pub fn into_iter(self) -> core::iter::Enumerate<core::iter::Once<V>> {
+    fn into_iter(self) -> core::iter::Enumerate<core::iter::Once<V>> {
         core::iter::once(self.value).enumerate()
     }
 }

@@ -400,17 +400,17 @@ This library is maintained and champaigned (aka.
 a dependency by its authors, who use it for container-generic code in the
 following crates:
 - [`undoredo`](https://github.com/mikwielgus/undoredo), a versatile crate for
-implementing Undo/Redo and non-linear history tree using sparse deltas (diffs),
-snapshots, or commands on arbitrary data structures;
+  implementing Undo/Redo and non-linear history tree using sparse deltas (diffs),
+  snapshots, or commands on arbitrary data structures;
 - [`multi_bimap`](https://github.com/mikwielgus/multi_bimap), a crate
-implementing many-to-many bidirectional map using two antiparallel internal
-containers chosen by the user;
+  implementing many-to-many bidirectional map using two antiparallel internal
+  containers chosen by the user;
 - [`rstared`](https://github.com/mikwielgus/rstared), a simple Rust decorator to
-add a passively listening R-tree (`rstar::RTree`) to many standard library and
-third-party collection types;
+  add a passively listening R-tree (`rstar::RTree`) to many standard library and
+  third-party collection types;
 - [`dcel`](https://github.com/mikwielgus/dcel), a crate that implements the
-half-edge data structure (aka. doubly connected edge list, DCEL) generically
-over its underlying containers.
+  half-edge data structure (aka. doubly connected edge list, DCEL) generically
+  over its underlying containers.
 
 ## Feature flags
 

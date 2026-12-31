@@ -858,6 +858,9 @@ pub trait Clear {
 /// let hashmap = HashMap::from([(1, 2.0), (2, 3.0)]);
 /// assert_eq!(hashmap.len(), 2);
 /// ```
+// TODO: I'm silencing this for now because I haven't decided yet.
+// Adding `.is_empty()` is to be reconsidered in the future.
+#[allow(clippy::len_without_is_empty)]
 pub trait Len {
     /// Returns the number of elements in the container.
     fn len(&self) -> usize;

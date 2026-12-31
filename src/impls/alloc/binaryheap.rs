@@ -34,7 +34,7 @@ impl<T: Ord> Push for BinaryHeap<T> {
     type Output = ();
 
     #[inline(always)]
-    fn push(&mut self, value: T) -> () {
+    fn push(&mut self, value: T) {
         BinaryHeap::push(self, value);
     }
 }
