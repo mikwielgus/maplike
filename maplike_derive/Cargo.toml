@@ -23,6 +23,6 @@ maintenance = { status = "actively-developed" }
 proc-macro = true
 
 [dependencies]
-proc-macro2 = "1"
-quote = "1"
-syn = { version = ">= 2, < 4", features = ["full"] }
+proc-macro2 = "1.0.106"
+quote = "1.0.45"
+syn = { version = ">= 2.0.0, < 4.0.0", features = ["full"] }

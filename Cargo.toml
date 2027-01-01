@@ -98,40 +98,40 @@ tinyvec = ["dep:tinyvec"]
 serde = ["dep:serde"]
 
 [dependencies]
-maplike_derive = { version = "0.18", optional = true, path = "maplike_derive" }
-arrayvec = { version = "0.7", optional = true }
-bidimap = { version = "0.7", optional = true }
-document-features = { version = "0.2", optional = true }
-geo-types = { version = "0.7", optional = true, default-features = false }
-hashbrown = { version = "0.17", optional = true, default-features = false, features = ["default-hasher", "equivalent", "inline-more"] }
-heapless = { version = "0.9", optional = true, default-features = false }
-indexmap = { version = "2.14", optional = true }
-vecmap = { package = "vecmap-rs", version = "0.3", optional = true, default-features = false }
-rstar = { version = "0.14", optional = true }
-slab = { version = "0.4", optional = true, default-features = false }
-slotmap = { version = "1.1", optional = true, default-features = false }
-smallvec = { version = "1.16", optional = true }
-stable-vec = { version = "0.4", optional = true }
-thin-vec = { version = "0.2", optional = true, default-features = false }
-thunderdome = { version = "0.6", optional = true }
-tinyvec = { version = "1", features = ["alloc"], optional = true }
-serde = { version = "1.0", optional = true, default-features = false, features = ["derive", "alloc"] }
+maplike_derive = { version = "0.18.2", optional = true, path = "maplike_derive" }
+arrayvec = { version = "0.7.8", optional = true }
+bidimap = { version = "0.7.0", optional = true }
+document-features = { version = "0.2.12", optional = true }
+geo-types = { version = "0.7.19", optional = true, default-features = false }
+hashbrown = { version = "0.17.1", optional = true, default-features = false, features = ["default-hasher", "equivalent", "inline-more"] }
+heapless = { version = "0.9.3", optional = true, default-features = false }
+indexmap = { version = "2.14.0", optional = true }
+vecmap = { package = "vecmap-rs", version = "0.3.1", optional = true, default-features = false }
+rstar = { version = "0.14.0", optional = true }
+slab = { version = "0.4.12", optional = true, default-features = false }
+slotmap = { version = "1.1.1", optional = true, default-features = false }
+smallvec = { version = "1.16.2", optional = true }
+stable-vec = { version = "0.4.1", optional = true }
+thin-vec = { version = "0.2.21", optional = true, default-features = false }
+thunderdome = { version = "0.6.1", optional = true }
+tinyvec = { version = "1.11.0", features = ["alloc"], optional = true }
+serde = { version = "1.0.229", optional = true, default-features = false, features = ["derive", "alloc"] }
 
 [dev-dependencies]
-hashbrown = { version = "0.17", default-features = false, features = ["default-hasher", "equivalent", "inline-more"] }
-heapless = { version = "0.9", default-features = false }
-indexmap = "2.14"
-vecmap = { package = "vecmap-rs", version = "0.3", default-features = false }
-slab = { version = "0.4", default-features = false }
-slotmap = { version = "1", default-features = false }
-stable-vec = "0.4"
-thunderdome = "0.6"
-rstar = "0.14"
-smallvec = "1"
-arrayvec = "0.7"
-thin-vec = { version = "0.2", default-features = false }
-tinyvec = { version = "1", features = ["alloc"] }
-geo-types = { version = "0.7", default-features = false }
+hashbrown = { version = "0.17.1", default-features = false, features = ["default-hasher", "equivalent", "inline-more"] }
+heapless = { version = "0.9.3", default-features = false }
+indexmap = "2.14.0"
+vecmap = { package = "vecmap-rs", version = "0.3.1", default-features = false }
+slab = { version = "0.4.12", default-features = false }
+slotmap = { version = "1.1.1", default-features = false }
+stable-vec = "0.4.1"
+thunderdome = "0.6.1"
+rstar = "0.14.0"
+smallvec = "1.16.2"
+arrayvec = "0.7.8"
+thin-vec = { version = "0.2.21", default-features = false }
+tinyvec = { version = "1.11.0", features = ["alloc"] }
+geo-types = { version = "0.7.19", default-features = false }
 
 # Version replacements apply only to this crate. We have to keep this here
 # and not in `release.toml` because the replacements are applied to each
